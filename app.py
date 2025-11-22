@@ -8,6 +8,11 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 
+
+@app.route('/health')
+def health():
+    return "OK", 200
+
 # Route to fetch weather data based on city name
 @app.route('/weather', methods=['POST'])
 def weather():
@@ -54,8 +59,7 @@ def weather():
                         'avgtemp': day['avgtempC'],
                         'mintemp': day['mintempC'],
                         'maxtemp': day['maxtempC'],
-                        'condition': condition,
-                        'background_url': weather_images.get(condition, 'https://example.com/default.jpg')  # Default image if not found
+                        'condition': condition
                     }
                     forecast.append(day_data)
 
@@ -93,4 +97,4 @@ def weather():
         return render_template('result.html', city=city, weather="Error: No city provided.", icon="🌍")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
