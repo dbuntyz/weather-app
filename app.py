@@ -8,6 +8,11 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 
+
+@app.route('/health')
+def health():
+    return "OK", 200
+
 # Route to fetch weather data based on city name
 @app.route('/weather', methods=['POST'])
 def weather():
@@ -36,6 +41,7 @@ def weather():
                 weather_images = {
                     'sunny': 'https://img.freepik.com/free-vector/sunny-weather-background-vector-brown-with-cute-doodle-illustrations_53876-105740.jpg',
                     'partly cloudy': 'https://img.freepik.com/free-vector/airy-fluffy-cloudy-sky-wallpaper-with-text-space_1017-54409.jpg',
+                    'patchy rain nearby': 'https://img.freepik.com/free-vector/background-monsoon-season_52683-115103.jpg',
                     'cloudy': 'https://img.freepik.com/free-vector/sunny-weather-background-vector-brown-with-cute-doodle-illustrations_53876-105740.jpg',
                     'rain': 'https://img.freepik.com/free-vector/rainy-weather-background-vector-illustration_53876-87959.jpg',
                     'snow': 'https://img.freepik.com/free-vector/snowy-background_53876-96458.jpg',
@@ -53,8 +59,7 @@ def weather():
                         'avgtemp': day['avgtempC'],
                         'mintemp': day['mintempC'],
                         'maxtemp': day['maxtempC'],
-                        'condition': condition,
-                        'background_url': weather_images.get(condition, 'https://example.com/default.jpg')  # Default image if not found
+                        'condition': condition
                     }
                     forecast.append(day_data)
 
@@ -92,4 +97,4 @@ def weather():
         return render_template('result.html', city=city, weather="Error: No city provided.", icon="🌍")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
